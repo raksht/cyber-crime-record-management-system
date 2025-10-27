@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Submit Feedback — CyberCrime RMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://static.vecteezy.com/system/resources/previews/018/764/553/large_2x/digital-technology-secure-blue-background-concept-cyber-security-access-privacy-key-unlock-abstract-tech-innovation-future-data-crime-hacker-big-data-safe-network-connection-illustration-vector.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #e6eef6;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(15, 23, 36, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 16px;
+      width: 420px;
+      box-shadow: 0 0 30px rgba(6,182,212,0.3);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #06b6d4;
+      font-size: 24px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 15px;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(45, 59, 78, 0.8);
+      color: #e6eef6;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #cbd5e1;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #06b6d4;
+      color: #0f1724;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #06b6d4;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      color: #0ea5e9;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #22c55e;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💬 Submit Your Feedback</h1>
+    <form onsubmit="submitFeedback(); return false;">
+      <textarea id="comments" rows="6" placeholder="Your feedback..." required></textarea>
+      <input type="number" id="rating" min="1" max="10" placeholder="Rating (1–10)" required />
+      <input type="number" id="report_id" placeholder="Report ID" required />
+      <button type="submit">Submit Feedback</button>
+      <p id="feedbackStatus" class="status"></p>
+      <a href="dashboard.php" class="back-link">← Go Back to Dashboard</a>
+    </form>
+  </div>
+
+  <script>
+    function submitFeedback() {
+      const comments = document.getElementById("comments").value.trim();
+      const rating = document.getElementById("rating").value.trim();
+      const report_id = document.getElementById("report_id").value.trim();
+      const status = document.getElementById("feedbackStatus");
+
+      if (!comments || !rating || !report_id || rating < 1 || rating > 10) {
+        status.innerHTML = "<span class='error'>⚠️ All fields are required and rating must be 1–10.</span>";
+        return;
+      }
+
+      fetch("submit_feedback.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `comments=${encodeURIComponent(comments)}&rating=${encodeURIComponent(rating)}&report_id=${encodeURIComponent(report_id)}`
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === "success") {
+          status.innerHTML = "<span class='success'>" + data.message + "</span>";
+          document.getElementById("comments").value = "";
+          document.getElementById("rating").value = "";
+          document.getElementById("report_id").value = "";
+        } else {
+          status.innerHTML = "<span class='error'>" + data.message + "</span>";
+        }
+      })
+      .catch(() => {
+        status.innerHTML = "<span class='error'>❌ Server error. Please try again.</span>";
+      });
+    }
+  </script>
+</body>
+</html>
+
+
+

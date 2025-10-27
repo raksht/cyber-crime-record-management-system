@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log Investigation — CyberCrime RMS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://static.vecteezy.com/system/resources/previews/018/764/553/large_2x/digital-technology-secure-blue-background-concept-cyber-security-access-privacy-key-unlock-abstract-tech-innovation-future-data-crime-hacker-big-data-safe-network-connection-illustration-vector.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #e6eef6;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 36, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 16px;
+      width: 400px;
+      box-shadow: 0 0 30px rgba(6,182,212,0.3);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #06b6d4;
+      font-size: 22px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(45, 59, 78, 0.8);
+      color: #e6eef6;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #06b6d4;
+      color: #0f1724;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .back-link {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .back-link a {
+      color: #06b6d4;
+      text-decoration: none;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-panel">
+    <h2>🕵️ Log Investigation Action</h2>
+    <form method="POST" action="log_action.php">
+      <input type="text" name="report_id" placeholder="Enter Report ID" required />
+      <textarea name="action_taken" rows="5" placeholder="Describe the investigation steps..." required></textarea>
+      <button type="submit">Submit Log</button>
+    </form>
+    <div class="back-link">
+      <a href="dashboard.php">← Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
+
+
+

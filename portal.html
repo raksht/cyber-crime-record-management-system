@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberCrime RMS Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: url('https://static.vecteezy.com/system/resources/previews/018/764/553/large_2x/digital-technology-secure-blue-background-concept-cyber-security-access-privacy-key-unlock-abstract-tech-innovation-future-data-crime-hacker-big-data-safe-network-connection-illustration-vector.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #e6eef6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #06b6d4;
+      text-shadow: 0 0 10px rgba(6,182,212,0.3);
+    }
+
+    p {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 40px;
+    }
+
+    .card-group {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(15, 23, 36, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 16px;
+      width: 280px;
+      box-shadow: 0 0 20px rgba(6,182,212,0.2);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 15px;
+    }
+
+    .card h2 {
+      color: #06b6d4;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      color: #9aa4b2;
+    }
+
+    .card a {
+      display: block;
+      background: #06b6d4;
+      color: #0f1724;
+      padding: 10px 0;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+      margin-bottom: 10px;
+    }
+
+    .card a:hover {
+      background: #0ea5e9;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 13px;
+      color: #9aa4b2;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to CyberCrime RMS Portal</h1>
+  <p>Select your role to proceed</p>
+
+  <div class="card-group">
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077063.png" alt="Reporter Icon">
+      <h2>Civilian / Reporter</h2>
+      <p>Report cyber crimes and submit feedback securely.</p>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Police Icon">
+      <h2>Police / Analyst</h2>
+      <p>Access and analyze submitted reports. Admin login only.</p>
+      <a href="admin_login.html">Login</a>
+    </div>
+  </div>
+
+  <footer>© 2025 CyberCrime RMS | Ministry of Home Affairs</footer>
+</body>
+</html>
+
