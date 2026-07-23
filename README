@@ -1,0 +1,46 @@
+# 🛡️ Cyber Crime Record Management System
+
+A secure, role-based backend web application engineered to streamline incident reporting, evidence tracking, and administrative case auditing. The system separates user actions from analytical administrative management tools while enforcing basic system logs.
+
+## 🚀 Key Features
+
+* **User Reporting Portal:** Allows individuals to securely submit formal incident reports, link digital evidence metadata, and submit feedback.
+* **Admin Dashboard & Analytics:** High-level metrics view for administrative accounts to monitor, filter, and audit active case files.
+* **Action & Security Logging:** Centralized logging functionality that tracks systemic admin actions and operational file updates for structural transparency.
+
+## 🛠️ Tech Stack
+
+* **Backend:** PHP (Procedural/OOP architecture)
+* **Database:** MySQL (Relational entity mapping)
+* **Frontend:** HTML5, CSS3, JavaScript
+
+## 📦 Local Installation & Setup
+
+Follow these steps to run this project locally using an environment like XAMPP, WAMP, or MAMP:
+
+1. **Clone the Repository:**
+   ```bash
+   git clone https://github.com
+   ```
+
+2. **Move to Server Root:**
+   Move the cloned repository folder into your local environment server root (e.g., XAMPP's `htdocs/` folder).
+
+3. **Database Configuration:**
+   * Start your **Apache** and **MySQL** services via your local control panel.
+   * Navigate to `http://localhost/phpmyadmin/` in your browser.
+   * Create a new database (e.g., `cyber_crime_db`).
+   * Import your project's `.sql` schema file directly into that database.
+
+4. **Update Connection Settings:**
+   Ensure your database configuration files match your local database settings:
+   ```php
+   \$servername = "localhost";
+   \$username = "root";
+   \$password = "";
+   \$dbname = "cyber_crime_db";
+   ```
+
+5. **Run the Application:**
+   Open your browser and navigate to:
+   `http://localhost/cyber-crime-record-management-system/`
